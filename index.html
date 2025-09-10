@@ -826,32 +826,90 @@
                 document.getElementById('password').value = '';
             });
             
-            // 密码管理功能
+             // 密码管理功能 - 查找员工
             document.getElementById('searchEmployeeBtn').addEventListener('click', function() {
                 const employeeId = document.getElementById('passwordEmployeeId').value;
+                const resultDiv = document.getElementById('passwordManagementResult');
+                
+                if (!employeeId) {
+                    resultDiv.innerHTML = '<div class="text-danger">请输入员工编号</div>';
+                    return;
+                }
+                
+                if (!isValidEmployeeId(employeeId)) {
+                    resultDiv.innerHTML = '<div class="text-danger">员工编号格式错误，应为L开头+5位数字</div>';
+                    return;
+                }
+                
                 if (employees[employeeId]) {
-                    alert(`找到员工: ${employees[employeeId].name}，当前密码为: ${employees[employeeId].password}`);
+                    resultDiv.innerHTML = `
+                        <div class="text-success">
+                            <strong>找到员工:</strong> ${employees[employeeId].name}<br>
+                            <strong>部门:</strong> ${employees[employeeId].department}<br>
+                            <strong>当前密码:</strong> ${employees[employeeId].password}
+                        </div>
+                    `;
                 } else {
-                    alert('未找到该员工编号');
+                    resultDiv.innerHTML = '<div class="text-danger">未找到该员工编号，请先在Excel表格中添加该员工</div>';
                 }
             });
             
+            // 修改密码
             document.getElementById('changePasswordBtn').addEventListener('click', function() {
                 const employeeId = document.getElementById('passwordEmployeeId').value;
                 const newPassword = document.getElementById('newPassword').value;
+                const resultDiv = document.getElementById('passwordManagementResult');
                 
                 if (!employeeId || !newPassword) {
-                    alert('请输入员工编号和新密码');
+                    resultDiv.innerHTML = '<div class="text-danger">请输入员工编号和新密码</div>';
+                    return;
+                }
+                
+                if (!isValidEmployeeId(employeeId)) {
+                    resultDiv.innerHTML = '<div class="text-danger">员工编号格式错误，应为L开头+5位数字</div>';
                     return;
                 }
                 
                 if (employees[employeeId]) {
                     employees[employeeId].password = newPassword;
-                    alert(`员工 ${employees[employeeId].name} 的密码已更新为: ${newPassword}`);
-                    document.getElementById('passwordEmployeeId').value = '';
+                    resultDiv.innerHTML = `
+                        <div class="text-success">
+                            <strong>密码修改成功!</strong><br>
+                            员工 ${employees[employeeId].name} 的密码已更新为: ${newPassword}
+                        </div>
+                    `;
                     document.getElementById('newPassword').value = '';
                 } else {
-                    alert('未找到该员工编号');
+                    resultDiv.innerHTML = '<div class="text-danger">未找到该员工编号，请先在Excel表格中添加该员工</div>';
+                }
+            });
+            
+            // 重置密码
+            document.getElementById('resetPasswordBtn').addEventListener('click', function() {
+                const employeeId = document.getElementById('passwordEmployeeId').value;
+                const resultDiv = document.getElementById('passwordManagementResult');
+                
+                if (!employeeId) {
+                    resultDiv.innerHTML = '<div class="text-danger">请输入员工编号</div>';
+                    return;
+                }
+                
+                if (!isValidEmployeeId(employeeId)) {
+                    resultDiv.innerHTML = '<div class="text-danger">员工编号格式错误，应为L开头+5位数字</div>';
+                    return;
+                }
+                
+                if (employees[employeeId]) {
+                    employees[employeeId].password = '123';
+                    resultDiv.innerHTML = `
+                        <div class="text-success">
+                            <strong>密码重置成功!</strong><br>
+                            员工 ${employees[employeeId].name} 的密码已重置为: 123
+                        </div>
+                    `;
+                    document.getElementById('newPassword').value = '';
+                } else {
+                    resultDiv.innerHTML = '<div class="text-danger">未找到该员工编号，请先在Excel表格中添加该员工</div>';
                 }
             });
             
